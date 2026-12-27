@@ -10,6 +10,20 @@ This project implements three classic algorithms using the divide and conquer st
 - **Stiven Valencia**
 - **Juan Manuel Ramírez**
 
+## Algorithms
+
+- Maximum XOR pair (`MaxXORSolver`)
+- Maximum submatrix sum (`MaxSubmatrixSolver`)
+- Polynomial multiplication with Karatsuba (`PolynomialMultiplierSolver`)
+- Polynomial multiplication with the Fast Fourier Transform (`FFTPolynomialMultiplier`), explained in `doc/FFT.md`
+
+## Run
+
+```bash
+sbt test
+sbt "runMain experiments.polynomialBenchmark"
+```
+
 ## License
 
 This project is for academic use only.
