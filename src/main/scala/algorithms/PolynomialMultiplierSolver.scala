@@ -10,7 +10,9 @@ class PolynomialMultiplierSolver extends PolynomialMultiplier:
         B match
           case Nil => Nil
           case bHead :: bTail =>
-            karatsuba(A, B)
+            // Shifting can leave zeros past the degree of the product when the lengths differ
+            divide(karatsuba(A, B), getLength(A, 0) + getLength(B, 0) - 1, Nil, 0) match
+              case (product, zeros) => product
 
   final def karatsuba(A: List[Int], B: List[Int]): List[Int] =
     getLength(A, 0) match
@@ -60,7 +62,8 @@ class PolynomialMultiplierSolver extends PolynomialMultiplier:
       case temp1 =>
         subtractPolynomials(temp1, z2, Nil) match
           case z1 =>
-            addThreeShifted(z2, z1, z0, n, n / 2)
+            // z2 is shifted twice the split point, which is n - 1 when n is odd
+            addThreeShifted(z2, z1, z0, 2 * (n / 2), n / 2)
 
   final def addThreeShifted(p1: List[Int], p2: List[Int], p3: List[Int], shift1: Int, shift2: Int): List[Int] =
     shiftPolynomial(p1, shift1, Nil) match
