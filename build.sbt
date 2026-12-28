@@ -4,6 +4,6 @@ ThisBuild / scalaVersion := "3.3.6"
 
 lazy val root = (project in file("."))
   .settings(
-    name := "Integradora1"
+    name := "divide-and-conquer-scala"
   )
 libraryDependencies += "org.scalatest" %% "scalatest" % "3.2.19" % Test
